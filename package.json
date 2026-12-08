@@ -1,6 +1,7 @@
 {
   "name": "easy-legal",
   "private": true,
+  "type": "module",
   "workspaces": [
     "server",
     "client"
