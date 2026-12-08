@@ -12,6 +12,10 @@ if (!apiKey || apiKey === 'PASTE_YOUR_KEY_HERE') {
 
 const port = Number(process.env.PORT) || 5000;
 
-app.listen(port, () => {
-  console.log(`EasyLegal API listening on port ${port}`);
-});
+if (!process.env.VERCEL && !process.env.NETLIFY) {
+  app.listen(port, () => {
+    console.log(`EasyLegal API listening on port ${port}`);
+  });
+}
+
+export default app;

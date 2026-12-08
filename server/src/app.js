@@ -23,13 +23,11 @@ import { DISCLAIMER, EMPTY_VERIFICATION } from './services/responsibleAI.js';
 
 const app = express();
 const clientBuildDirectory =
-  process.env.NETLIFY === 'true'
-    ? null
-    : [
-        path.resolve(process.cwd(), 'client/dist'),
-        path.resolve(process.cwd(), '../client/dist'),
-        path.resolve(process.cwd(), '../../client/dist'),
-      ].find(existsSync) ?? null;
+  [
+    path.resolve(process.cwd(), 'client/dist'),
+    path.resolve(process.cwd(), '../client/dist'),
+    path.resolve(process.cwd(), '../../client/dist'),
+  ].find(existsSync) ?? null;
 
 app.use((_request, response, next) => {
   const originalJson = response.json.bind(response);
