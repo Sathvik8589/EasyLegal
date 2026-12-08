@@ -14,7 +14,7 @@ EasyLegal turns uploaded or pasted legal documents into plain-language explanati
 - Translate the summary into English, Hindi, or Telugu.
 - Read the summary aloud with browser speech synthesis.
 - Print or save a report as PDF using the browser's print dialog.
-- Store document text in memory only, with a one-hour time-to-live.
+- Store document text in memory locally or temporarily in Netlify Blobs, with a one-hour maximum retention.
 
 ## Requirements
 
@@ -34,6 +34,18 @@ Copy-Item server\.env.example server\.env
 Edit `server\.env` locally. Set `GROQ_API_KEY`, `GROQ_MODEL_MAIN`, `GROQ_MODEL_FAST`, and `GROQ_MODEL_VISION` to credentials and model IDs that are currently available to your Groq account. Do not commit `.env` or paste the API key into source files.
 
 The server also reads `PORT`, `CLIENT_ORIGIN`, and `MAX_FILE_MB`. The defaults used by the app are port `5000`, client origin `http://localhost:5173`, and a 10 MB upload limit.
+
+## Deploy as one Netlify site
+
+The root `netlify.toml` builds the Vite client and routes `/api/*` to the Express API wrapped as a Netlify Function. Netlify Blobs stores document state between function invocations; expired documents are cleaned up by a scheduled function.
+
+Connect the repository to Netlify with the repository root as the base directory, then add these variables under the site's environment variables:
+
+- `GROQ_API_KEY` — your secret Groq key.
+- `GROQ_MODEL_MAIN` and `GROQ_MODEL_FAST` — model IDs available to your Groq account.
+- `GROQ_MODEL_VISION` — required for image OCR if configured by the server.
+
+Do not put the API key in source code or commit it. The Netlify build limits document uploads to 3 MB and compressed images to 0.55 MB each (up to five images) to stay within the function request-size limit. The site privacy notice explains that uploaded text is temporarily stored and deleted within one hour.
 
 ## Run locally
 
@@ -70,7 +82,7 @@ It makes many paid/quota-consuming Groq requests; configure valid model IDs firs
 - **Document processing:** PDF text extraction with `pdf-parse`, DOCX extraction with Mammoth, TXT decoding, in-memory Vision OCR for photos, text cleanup, and overlapping chunks.
 - **Agent pipeline:** the Workspace opens after upload; chat is immediately usable while classification, map-reduce summarization, and risk analysis finish independently. Q&A uses BM25 to select up to four excerpts.
 - **LLM integration:** Groq SDK wrapper with retry/backoff for 429/5xx, JSON parsing retries, usage/latency metadata, and JSONL call logs.
-- **Data handling:** documents and cached analysis live in a process-local Map and expire after one hour. Personal-detail masking is on by default for text sent to document models; image bytes are sent to Vision as uploaded for OCR. No original document is intentionally persisted to disk.
+- **Data handling:** locally, documents and cached analysis live in a process-local Map and expire after one hour. On Netlify, they live in Netlify Blobs and are deleted within one hour. Personal-detail masking is on by default for text sent to document models; image bytes are sent to Vision as uploaded for OCR. No original document is intentionally persisted to a local file.
 
 See [architecture.md](./architecture.md), [api-reference.md](./api-reference.md), and [prompt-engineering-log.md](./prompt-engineering-log.md).
 

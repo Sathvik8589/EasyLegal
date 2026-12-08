@@ -2,7 +2,11 @@ import { z } from 'zod';
 import { classifyDocument } from './agents/classifier.js';
 import { analyzeDocumentRisks } from './agents/riskAnalyzer.js';
 import { summarizeDocument } from './agents/summarizer.js';
-import { documentStore } from './services/documentStore.js';
+import {
+  deleteStoredDocument,
+  getStoredDocument,
+  saveStoredDocument,
+} from './services/documentStore.js';
 import { DISCLAIMER } from './services/responsibleAI.js';
 
 const documentIdSchema = z.string().uuid();
@@ -15,9 +19,9 @@ export async function analyzeDocument(documentId) {
     throw error;
   }
 
-  const document = documentStore.get(idValidation.data);
+  const document = await getStoredDocument(idValidation.data);
   if (!document || document.expiresAt <= Date.now()) {
-    documentStore.delete(idValidation.data);
+    await deleteStoredDocument(idValidation.data);
     const error = new Error('Document was not found or has expired.');
     error.statusCode = 404;
     throw error;
@@ -55,7 +59,8 @@ export async function analyzeDocument(documentId) {
 
   const [summaryResult, riskResult] = results;
   document.summary = summaryResult.value;
-  document.translations?.clear();
+  document.translations = {};
+  await saveStoredDocument(idValidation.data, document);
   return {
     classification,
     summary: document.summary,

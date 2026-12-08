@@ -10,7 +10,11 @@ import {
   maxUploadImages,
 } from '../config/uploads.js';
 import { chunkText, cleanText, countWords } from '../services/documentProcessor.js';
-import { documentStore, storeDocument } from '../services/documentStore.js';
+import {
+  deleteStoredDocument,
+  getStoredDocument,
+  storeDocument,
+} from '../services/documentStore.js';
 import { maskPII } from '../services/piiMasker.js';
 import {
   checkImageDocumentText,
@@ -74,7 +78,7 @@ function getSafeFilename(filename) {
   return safeFilename;
 }
 
-function storeAndSummarize(
+async function storeAndSummarize(
   filename,
   inputText,
   {
@@ -92,7 +96,7 @@ function storeAndSummarize(
 
   const chunks = chunkText(text);
   const maskedItemCount = maskPersonalDetails ? maskPII(text).count : 0;
-  const documentId = storeDocument({
+  const documentId = await storeDocument({
     filename,
     text,
     chunks,
@@ -224,7 +228,7 @@ router.post(
       response
         .status(201)
         .json(
-          storeAndSummarize(filename, ocr.text, {
+          await storeAndSummarize(filename, ocr.text, {
             sourceType: 'image',
             pageCount: ocr.pageCount,
             warnings,
@@ -256,7 +260,7 @@ router.post(
     response
       .status(201)
       .json(
-        storeAndSummarize(filename, extracted.text, {
+        await storeAndSummarize(filename, extracted.text, {
           sourceType: getSourceType(filename),
           pageCount: extracted.pageCount,
           warnings: [],
@@ -268,15 +272,15 @@ router.post(
 
 router.get(
   '/documents/:documentId',
-  asyncRoute((request, response) => {
+  asyncRoute(async (request, response) => {
     const validation = documentIdSchema.safeParse(request.params.documentId);
     if (!validation.success) {
       throw new UploadError(400, 'documentId must be a valid UUID.');
     }
 
-    const document = documentStore.get(validation.data);
+    const document = await getStoredDocument(validation.data);
     if (!document || document.expiresAt <= Date.now()) {
-      documentStore.delete(validation.data);
+      await deleteStoredDocument(validation.data);
       throw new UploadError(404, 'Document was not found or has expired.');
     }
 
@@ -290,7 +294,7 @@ router.get(
 
 router.post(
   '/upload-text',
-  asyncRoute((request, response) => {
+  asyncRoute(async (request, response) => {
     const validation = pastedTextSchema.safeParse(request.body);
     if (!validation.success) throw validation.error;
 
@@ -298,7 +302,7 @@ router.post(
     response
       .status(201)
       .json(
-        storeAndSummarize(filename, validation.data.text, {
+        await storeAndSummarize(filename, validation.data.text, {
           sourceType: 'text',
           pageCount: null,
           warnings: [],

@@ -1,14 +1,15 @@
 import imageCompression from 'browser-image-compression';
 import compressionWorkerUrl from 'browser-image-compression/dist/browser-image-compression.js?url';
 
-const maxCompressedBytes = 3 * 1024 * 1024;
+const maxCompressedMb = Number(import.meta.env.VITE_MAX_IMAGE_MB ?? '3');
+const maxCompressedBytes = maxCompressedMb * 1024 * 1024;
 
 export async function compressImage(file) {
   try {
     const compressed = await imageCompression(file, {
       fileType: 'image/jpeg',
       libURL: compressionWorkerUrl,
-      maxSizeMB: 2.9,
+      maxSizeMB: maxCompressedMb * 0.95,
       maxWidthOrHeight: 1600,
       useWebWorker: true,
     });

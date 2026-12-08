@@ -183,8 +183,8 @@ export default function App() {
               <div className="flex items-start gap-2 rounded-xl border border-white/80 bg-white/60 p-3">
                 <LockKeyhole aria-hidden="true" className="mt-0.5 shrink-0 text-teal-700" size={15} />
                 <span>
-                  Text is sent to the AI provider for analysis. This app keeps it in memory
-                  for up to 1 hour, not on disk.
+                  Text is sent to the AI provider for analysis and stored temporarily by
+                  the hosting service for up to 1 hour, then deleted.
                 </span>
               </div>
               <div className="flex items-start gap-2 rounded-xl border border-white/80 bg-white/60 p-3">

@@ -1,7 +1,11 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { summarizeDocument } from '../agents/summarizer.js';
-import { documentStore } from '../services/documentStore.js';
+import {
+  deleteStoredDocument,
+  getStoredDocument,
+  saveStoredDocument,
+} from '../services/documentStore.js';
 
 const router = Router();
 const documentIdSchema = z.string().uuid();
@@ -19,6 +23,7 @@ async function getCachedSummary(document) {
   try {
     const summary = await summaryPromise;
     document.summary = summary;
+    await saveStoredDocument(document.documentId, document);
     return summary;
   } finally {
     if (document.summaryPromise === summaryPromise) {
@@ -35,9 +40,9 @@ router.post('/summarize/:documentId', async (request, response, next) => {
       return;
     }
 
-    const document = documentStore.get(idValidation.data);
+    const document = await getStoredDocument(idValidation.data);
     if (!document || document.expiresAt <= Date.now()) {
-      documentStore.delete(idValidation.data);
+      await deleteStoredDocument(idValidation.data);
       response.status(404).json({ error: 'Document was not found or has expired.' });
       return;
     }

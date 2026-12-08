@@ -1,34 +1,44 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { translateSummary } from '../agents/translator.js';
-import { documentStore } from '../services/documentStore.js';
+import {
+  deleteStoredDocument,
+  getStoredDocument,
+  saveStoredDocument,
+} from '../services/documentStore.js';
 
 const router = Router();
 const documentIdSchema = z.string().uuid();
 const requestSchema = z
   .object({ language: z.enum(['English', 'Hindi', 'Telugu']) })
   .strict();
+const translationPromises = new Map();
 
 async function getTranslation(document, language) {
   if (language === 'English') return document.summary;
 
-  document.translations ??= new Map();
-  const cached = document.translations.get(language);
+  document.translations ??= {};
+  const cached = document.translations[language];
   if (cached) return cached;
 
-  const translationPromise = translateSummary(document.summary, language, {
-    maskPersonalDetails: document.maskPersonalDetails,
-  });
-  document.translations.set(language, translationPromise);
+  const cacheKey = `${document.documentId}:${language}`;
+  let translationPromise = translationPromises.get(cacheKey);
+  if (!translationPromise) {
+    translationPromise = translateSummary(document.summary, language, {
+      maskPersonalDetails: document.maskPersonalDetails,
+    });
+    translationPromises.set(cacheKey, translationPromise);
+  }
+
   try {
     const translation = await translationPromise;
-    document.translations.set(language, translation);
+    document.translations[language] = translation;
+    await saveStoredDocument(document.documentId, document);
     return translation;
-  } catch (error) {
-    if (document.translations.get(language) === translationPromise) {
-      document.translations.delete(language);
+  } finally {
+    if (translationPromises.get(cacheKey) === translationPromise) {
+      translationPromises.delete(cacheKey);
     }
-    throw error;
   }
 }
 
@@ -43,9 +53,9 @@ router.post('/translate/:documentId', async (request, response, next) => {
     const bodyValidation = requestSchema.safeParse(request.body);
     if (!bodyValidation.success) throw bodyValidation.error;
 
-    const document = documentStore.get(idValidation.data);
+    const document = await getStoredDocument(idValidation.data);
     if (!document || document.expiresAt <= Date.now()) {
-      documentStore.delete(idValidation.data);
+      await deleteStoredDocument(idValidation.data);
       response.status(404).json({ error: 'Document was not found or has expired.' });
       return;
     }

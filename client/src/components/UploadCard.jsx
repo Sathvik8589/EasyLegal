@@ -22,7 +22,8 @@ const accept = {
 };
 const supportedImageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 const supportedDocumentExtensions = new Set(['.pdf', '.docx', '.txt']);
-const maxDocumentBytes = 10 * 1024 * 1024;
+const maxDocumentMb = Number(import.meta.env.VITE_MAX_FILE_MB ?? '10');
+const maxDocumentBytes = maxDocumentMb * 1024 * 1024;
 
 function extensionOf(file) {
   return file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
@@ -113,7 +114,7 @@ export default function UploadCard({
         return;
       }
       if (documentFiles[0].size > maxDocumentBytes) {
-        onNotify('Documents must be 10 MB or smaller.');
+        onNotify(`Documents must be ${maxDocumentMb} MB or smaller.`);
         return;
       }
       setFile(documentFiles[0]);
@@ -357,7 +358,7 @@ export default function UploadCard({
               </div>
             </div>
             <p className="mt-2 text-center text-xs text-slate-500">
-              Your document is processed in memory and never stored.
+              Your document is stored temporarily for processing and automatically deleted within 1 hour.
             </p>
           </>
         ) : (

@@ -1,7 +1,10 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { suggestDocumentQuestions } from '../agents/questionSuggester.js';
-import { documentStore } from '../services/documentStore.js';
+import {
+  deleteStoredDocument,
+  getStoredDocument,
+} from '../services/documentStore.js';
 import { getDocumentClassification } from '../services/documentAnalysis.js';
 
 const router = Router();
@@ -15,9 +18,9 @@ router.post('/suggest-questions/:documentId', async (request, response, next) =>
       return;
     }
 
-    const document = documentStore.get(idValidation.data);
+    const document = await getStoredDocument(idValidation.data);
     if (!document || document.expiresAt <= Date.now()) {
-      documentStore.delete(idValidation.data);
+      await deleteStoredDocument(idValidation.data);
       response.status(404).json({ error: 'Document was not found or has expired.' });
       return;
     }

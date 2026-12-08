@@ -37,6 +37,10 @@ function addUsage(total, usage) {
 }
 
 async function writeCallLog(entry) {
+  if (process.env.NETLIFY === 'true') {
+    console.info('[llm]', JSON.stringify(entry));
+    return;
+  }
   await mkdir(logDirectory, { recursive: true });
   await appendFile(logFile, `${JSON.stringify(entry)}\n`, 'utf8');
 }

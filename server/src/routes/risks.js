@@ -1,6 +1,9 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { documentStore } from '../services/documentStore.js';
+import {
+  deleteStoredDocument,
+  getStoredDocument,
+} from '../services/documentStore.js';
 import { getDocumentRisks } from '../services/documentAnalysis.js';
 
 const router = Router();
@@ -14,9 +17,9 @@ router.post('/risks/:documentId', async (request, response, next) => {
       return;
     }
 
-    const document = documentStore.get(idValidation.data);
+    const document = await getStoredDocument(idValidation.data);
     if (!document || document.expiresAt <= Date.now()) {
-      documentStore.delete(idValidation.data);
+      await deleteStoredDocument(idValidation.data);
       response.status(404).json({ error: 'Document was not found or has expired.' });
       return;
     }

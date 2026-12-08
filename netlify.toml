@@ -1,0 +1,19 @@
+[build]
+command = "npm run build:netlify"
+publish = "client/dist"
+functions = "netlify/functions"
+
+[build.environment]
+NODE_VERSION = "22"
+AWS_LAMBDA_JS_RUNTIME = "nodejs22.x"
+VITE_MAX_FILE_MB = "3"
+VITE_MAX_IMAGE_MB = "0.55"
+
+[functions]
+node_bundler = "esbuild"
+
+[[redirects]]
+from = "/api/*"
+to = "/.netlify/functions/api/api/:splat"
+status = 200
+force = true
