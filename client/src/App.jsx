@@ -11,6 +11,7 @@ import Header from './components/Header.jsx';
 import ResultsView from './components/ResultsView.jsx';
 import Toast from './components/Toast.jsx';
 import UploadCard from './components/UploadCard.jsx';
+import { ErrorBoundary } from './components/ErrorBoundary.jsx';
 import { useAnalysis } from './hooks/useAnalysis.js';
 
 const privacyAcknowledgementKey = 'easylegal-privacy-acknowledged';
@@ -70,6 +71,7 @@ export default function App() {
         onToggleDark={() => setIsDark((current) => !current)}
       />
       <main className="mx-auto max-w-5xl px-4 pb-14 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+        <ErrorBoundary>
         {hasWorkspace ? (
           <ResultsView
             analysis={workflow.analysis}
@@ -198,6 +200,7 @@ export default function App() {
             </div>
           </>
         )}
+        </ErrorBoundary>
       </main>
       <footer className="border-t border-slate-200/80 bg-white/60">
         <div className="mx-auto max-w-5xl px-4 py-5 text-center text-xs leading-5 text-slate-500 sm:px-6 lg:px-8">

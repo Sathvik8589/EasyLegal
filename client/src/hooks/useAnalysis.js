@@ -193,9 +193,15 @@ export function useAnalysis(notify) {
         summary: 'pending',
         risks: 'pending',
       });
-      void loadOriginalDocument(documentId);
-      void loadSuggestions(documentId);
-      void runAnalysis(documentId);
+      loadOriginalDocument(documentId).catch((err) =>
+        console.error('loadOriginalDocument failed:', err.message),
+      );
+      loadSuggestions(documentId).catch((err) =>
+        console.error('loadSuggestions failed:', err.message),
+      );
+      runAnalysis(documentId).catch((err) =>
+        console.error('runAnalysis failed:', err.message),
+      );
     } catch (requestError) {
       const message = getApiError(requestError);
       setStatus('error');
