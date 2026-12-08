@@ -2,7 +2,6 @@ import cors from 'cors';
 import express from 'express';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import multer from 'multer';
@@ -23,10 +22,14 @@ import uploadRouter from './routes/upload.js';
 import { DISCLAIMER, EMPTY_VERIFICATION } from './services/responsibleAI.js';
 
 const app = express();
-const clientBuildDirectory = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '../../client/dist',
-);
+const clientBuildDirectory =
+  process.env.NETLIFY === 'true'
+    ? null
+    : [
+        path.resolve(process.cwd(), 'client/dist'),
+        path.resolve(process.cwd(), '../client/dist'),
+        path.resolve(process.cwd(), '../../client/dist'),
+      ].find(existsSync) ?? null;
 
 app.use((_request, response, next) => {
   const originalJson = response.json.bind(response);
@@ -72,7 +75,11 @@ app.use('/api', askRouter);
 app.use('/api', suggestQuestionsRouter);
 app.use('/api', analyzeRouter);
 app.use('/api', translateRouter);
-if (process.env.NODE_ENV === 'production' && existsSync(clientBuildDirectory)) {
+if (
+  process.env.NODE_ENV === 'production' &&
+  clientBuildDirectory &&
+  existsSync(clientBuildDirectory)
+) {
   app.use(express.static(clientBuildDirectory));
   app.get('*', (request, response, next) => {
     if (request.path === '/api' || request.path.startsWith('/api/')) {

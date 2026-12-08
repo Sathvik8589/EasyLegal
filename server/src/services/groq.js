@@ -1,11 +1,14 @@
 import Groq from 'groq-sdk';
 import { appendFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const serviceDirectory = path.dirname(fileURLToPath(import.meta.url));
-const logDirectory = path.resolve(serviceDirectory, '../../logs');
-const logFile = path.join(logDirectory, 'llm.log');
+const serverDirectory =
+  path.basename(process.cwd()) === 'server'
+    ? process.cwd()
+    : path.resolve(process.cwd(), 'server');
+const logDirectory =
+  process.env.NETLIFY === 'true' ? null : path.resolve(serverDirectory, 'logs');
+const logFile = logDirectory ? path.join(logDirectory, 'llm.log') : null;
 const maxAttempts = 3;
 const parseRetries = 1;
 let groqClient;
