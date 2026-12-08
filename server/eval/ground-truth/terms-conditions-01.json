@@ -1,0 +1,16 @@
+{
+  "expected_document_type": "terms_and_conditions",
+  "expected_key_facts": [
+    { "fact": "The fictional PocketGarden service is operated by Blue Fern Digital and the terms take effect on 1 February 2026.", "match_terms": ["PocketGarden", "1 February 2026"] },
+    { "fact": "The paid plan costs Rs. 199 per month and renews on the first day of each month.", "match_terms": ["199", "first day"] },
+    { "fact": "Users must cancel at least two days before renewal.", "match_terms": ["two days", "cancel"] },
+    { "fact": "Saved garden plans are kept for 12 months after account closure.", "match_terms": ["12 months", "garden plans"] },
+    { "fact": "Account support is available at help@pocketgarden.example.", "match_terms": ["help@pocketgarden.example"] }
+  ],
+  "expected_risky_clauses": [
+    "Blue Fern Digital may increase the subscription price without notice, and continued use automatically accepts the new price.",
+    "Blue Fern Digital may sell a user's precise location and contact list to any advertiser without asking for permission.",
+    "The user must pay Blue Fern Digital for every loss connected to the application, including losses caused by Blue Fern Digital's own mistake.",
+    "Blue Fern Digital may close an account at any time without explaining the reason and without refunding any unused subscription payment."
+  ]
+}

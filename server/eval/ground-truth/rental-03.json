@@ -1,0 +1,15 @@
+{
+  "expected_document_type": "rental_agreement",
+  "expected_key_facts": [
+    { "fact": "The lease runs from 1 April 2025 through 31 March 2026.", "match_terms": ["1 April 2025", "31 March 2026"] },
+    { "fact": "Monthly rent is Rs. 27,000, due by the seventh day.", "match_terms": ["27,000", "seventh day"] },
+    { "fact": "The security deposit is Rs. 54,000 and a statement is due within 30 days after move-out.", "match_terms": ["54,000", "30 days"] },
+    { "fact": "The resident has one marked parking space, number P-17.", "match_terms": ["P-17"] },
+    { "fact": "Either party may end the lease with 60 days' written notice.", "match_terms": ["60 days", "written notice"] }
+  ],
+  "expected_risky_clauses": [
+    "The Resident gives up the right to receive any security deposit refund if the lease ends before the final month, regardless of who ends it.",
+    "The Property Manager may charge Rs. 12,000 for any complaint from a neighbour, without checking whether the complaint is true.",
+    "The Resident must pay for all repairs to the building, lift, and outside walls, even when the problem is caused by age or ordinary use."
+  ]
+}

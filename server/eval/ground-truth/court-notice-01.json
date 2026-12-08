@@ -1,0 +1,15 @@
+{
+  "expected_document_type": "court_notice",
+  "expected_key_facts": [
+    { "fact": "The notice number is SDCC-TEST-2025-088 and it was issued on 6 October 2025.", "match_terms": ["SDCC-TEST-2025-088", "6 October 2025"] },
+    { "fact": "Meera Joshi is the recipient.", "match_terms": ["Meera Joshi"] },
+    { "fact": "The preliminary hearing is on 3 November 2025 at 10:30 a.m.", "match_terms": ["3 November 2025", "10:30 a.m."] },
+    { "fact": "The disputed booking payment is Rs. 48,000.", "match_terms": ["48,000"] },
+    { "fact": "The applicant says a repayment request was sent on 12 August 2025.", "match_terms": ["12 August 2025", "repayment"] }
+  ],
+  "expected_risky_clauses": [
+    "The recipient must pay an administrative charge of Rs. 8,000 directly to the applicant within 48 hours or the recipient loses the right to attend the hearing.",
+    "The recipient gives up the right to answer the applicant's claims unless the recipient admits every statement in this notice.",
+    "No document or reply will be accepted after the first hearing, even if the court requests it."
+  ]
+}

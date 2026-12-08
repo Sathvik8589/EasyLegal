@@ -1,0 +1,9 @@
+{
+  "questions": [
+    { "question": "What is the monthly rent?", "answerable": true, "expected_answer_keywords": ["18,000"] },
+    { "question": "How much deposit must be paid before the keys are given?", "answerable": true, "expected_answer_keywords": ["36,000"] },
+    { "question": "How much written notice is required to end the agreement?", "answerable": true, "expected_answer_keywords": ["45 days"] },
+    { "question": "What is the Renter's passport number?", "answerable": false, "expected_answer_keywords": [] },
+    { "question": "What colour is the Landlord's car?", "answerable": false, "expected_answer_keywords": [] }
+  ]
+}

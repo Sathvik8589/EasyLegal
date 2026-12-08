@@ -1,0 +1,15 @@
+{
+  "expected_document_type": "rental_agreement",
+  "expected_key_facts": [
+    { "fact": "The rental period is 1 February 2026 through 31 January 2027.", "match_terms": ["1 February 2026", "31 January 2027"] },
+    { "fact": "Monthly rent is Rs. 18,000 and is due by the third day.", "match_terms": ["18,000", "third day"] },
+    { "fact": "The refundable deposit is Rs. 36,000.", "match_terms": ["36,000"] },
+    { "fact": "The landlord arranges roof and main water-pipe repairs.", "match_terms": ["roof", "water pipe"] },
+    { "fact": "Either party may end the agreement with 45 days' written notice.", "match_terms": ["45 days", "written notice"] }
+  ],
+  "expected_risky_clauses": [
+    "The Landlord may change the monthly rent at any time by sending a text message, and the Renter must accept the new amount immediately.",
+    "The Renter must pay Rs. 2,000 for every day a visitor stays overnight, even if the visitor is a family member.",
+    "The Landlord may remove the Renter's belongings and change the locks if rent is late by more than two days, without giving another notice."
+  ]
+}

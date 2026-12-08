@@ -1,0 +1,15 @@
+{
+  "expected_document_type": "employment_contract",
+  "expected_key_facts": [
+    { "fact": "Karan Shah works as a Training Coordinator from 1 September 2025 through 31 August 2026.", "match_terms": ["Karan Shah", "1 September 2025", "31 August 2026"] },
+    { "fact": "Monthly salary is Rs. 35,500, payable on the fifth day of the following month.", "match_terms": ["35,500", "fifth day"] },
+    { "fact": "The Staff Member receives 12 paid leave days for the contract year.", "match_terms": ["12 paid leave days"] },
+    { "fact": "Approved work travel is reimbursed within 20 days after a claim and receipts.", "match_terms": ["20 days", "receipts"] },
+    { "fact": "Either party may end the contract with 45 days' written notice.", "match_terms": ["45 days", "written notice"] }
+  ],
+  "expected_risky_clauses": [
+    "The Employer may extend the contract for any length of time without telling the Staff Member the new end date, and the Staff Member must continue working until released.",
+    "The Employer may deduct any amount it chooses from the Staff Member's salary to cover a training cost, without providing a receipt or explanation.",
+    "The Staff Member must not work for, advise, or own any business in the education sector anywhere in India for five years after this contract ends."
+  ]
+}

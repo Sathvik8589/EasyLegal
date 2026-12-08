@@ -1,0 +1,29 @@
+{
+  "name": "easy-legal-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "start:production": "node src/start-production.js",
+    "build:client": "npm --prefix ../client run build",
+    "test": "node --test",
+    "test:groq": "node scripts/testGroq.js",
+    "eval": "node eval/run.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "groq-sdk": "^0.15.0",
+    "helmet": "^8.0.0",
+    "mammoth": "^1.9.0",
+    "multer": "^2.0.2",
+    "pdf-parse": "^1.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "expected_document_type": "loan_agreement",
+  "expected_key_facts": [
+    { "fact": "The lender advances Rs. 3,00,000 for home repairs.", "match_terms": ["3,00,000", "home repairs"] },
+    { "fact": "The 24-month loan begins on 1 December 2025.", "match_terms": ["24 months", "1 December 2025"] },
+    { "fact": "Monthly repayment is Rs. 14,250 due on the tenth day.", "match_terms": ["14,250", "tenth day"] },
+    { "fact": "The stated annual interest rate is 12 percent.", "match_terms": ["12 percent"] },
+    { "fact": "The borrower may repay early after giving 10 days' written notice.", "match_terms": ["10 days", "written notice"] }
+  ],
+  "expected_risky_clauses": [
+    "If a payment is late, interest will be charged at 4 percent for every day the payment remains unpaid.",
+    "The Lender may take the Borrower's household goods without notice or court process if any instalment is late.",
+    "The Borrower is responsible for every present or future fee set by the Lender, even if the fee is not listed in this agreement."
+  ]
+}

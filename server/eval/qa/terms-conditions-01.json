@@ -1,0 +1,9 @@
+{
+  "questions": [
+    { "question": "How much does the paid plan cost each month?", "answerable": true, "expected_answer_keywords": ["199"] },
+    { "question": "How long before renewal must a user cancel?", "answerable": true, "expected_answer_keywords": ["two days"] },
+    { "question": "How long are garden plans kept after an account is closed?", "answerable": true, "expected_answer_keywords": ["12 months"] },
+    { "question": "What is the user's personal password?", "answerable": false, "expected_answer_keywords": [] },
+    { "question": "What is the customer support telephone number?", "answerable": false, "expected_answer_keywords": [] }
+  ]
+}

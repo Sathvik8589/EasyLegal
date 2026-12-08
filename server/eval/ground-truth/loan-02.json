@@ -1,0 +1,15 @@
+{
+  "expected_document_type": "loan_agreement",
+  "expected_key_facts": [
+    { "fact": "The education loan amount is Rs. 5,00,000.", "match_terms": ["5,00,000", "education loan"] },
+    { "fact": "The course funds go directly to Eastfield Design Institute.", "match_terms": ["Eastfield Design Institute"] },
+    { "fact": "Repayment begins on 1 July 2027.", "match_terms": ["1 July 2027"] },
+    { "fact": "The borrower pays Rs. 20,000 each month for 30 months.", "match_terms": ["20,000", "30 months"] },
+    { "fact": "The annual interest rate is 10 percent on the unpaid balance.", "match_terms": ["10 percent", "unpaid balance"] }
+  ],
+  "expected_risky_clauses": [
+    "The Lender may demand the entire remaining loan balance immediately if the Borrower changes address, even after the Borrower has informed the Lender.",
+    "For any missed payment, the Borrower must pay a fixed late fee of Rs. 15,000 and an additional 3 percent of the total loan amount each day.",
+    "The Borrower waives the right to dispute any calculation or fee charged by the Lender."
+  ]
+}

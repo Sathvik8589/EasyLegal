@@ -1,0 +1,9 @@
+{
+  "questions": [
+    { "question": "What is the monthly rent?", "answerable": true, "expected_answer_keywords": ["27,000"] },
+    { "question": "Which parking space is assigned to the Resident?", "answerable": true, "expected_answer_keywords": ["P-17"] },
+    { "question": "How many days of written notice are needed to end the lease?", "answerable": true, "expected_answer_keywords": ["60 days"] },
+    { "question": "What is the Resident's passport number?", "answerable": false, "expected_answer_keywords": [] },
+    { "question": "What is the building's Wi-Fi password?", "answerable": false, "expected_answer_keywords": [] }
+  ]
+}

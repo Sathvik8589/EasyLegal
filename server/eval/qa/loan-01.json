@@ -1,0 +1,9 @@
+{
+  "questions": [
+    { "question": "How much money is the Lender lending?", "answerable": true, "expected_answer_keywords": ["3,00,000"] },
+    { "question": "What is the monthly repayment amount?", "answerable": true, "expected_answer_keywords": ["14,250"] },
+    { "question": "What annual interest rate is stated?", "answerable": true, "expected_answer_keywords": ["12 percent"] },
+    { "question": "What is the Borrower's passport number?", "answerable": false, "expected_answer_keywords": [] },
+    { "question": "What is the Borrower's vehicle registration number?", "answerable": false, "expected_answer_keywords": [] }
+  ]
+}

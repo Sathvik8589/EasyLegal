@@ -1,0 +1,9 @@
+{
+  "questions": [
+    { "question": "What is the Employee's monthly gross salary?", "answerable": true, "expected_answer_keywords": ["42,000"] },
+    { "question": "What are the normal working hours and days?", "answerable": true, "expected_answer_keywords": ["9:30", "6:00 p.m.", "Monday through Friday"] },
+    { "question": "How much notice is needed to end employment?", "answerable": true, "expected_answer_keywords": ["30 days"] },
+    { "question": "What is the Employee's passport number?", "answerable": false, "expected_answer_keywords": [] },
+    { "question": "What is the Employee's personal bank account number?", "answerable": false, "expected_answer_keywords": [] }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "questions": [
+    { "question": "What is the report number?", "answerable": true, "expected_answer_keywords": ["FIR-TEST-2025-041"] },
+    { "question": "When did the reported incident happen?", "answerable": true, "expected_answer_keywords": ["17 September 2025", "7:10 p.m."] },
+    { "question": "What items were reported missing?", "answerable": true, "expected_answer_keywords": ["black backpack", "school notebook", "water bottle", "mobile telephone"] },
+    { "question": "What was the suspect's vehicle registration number?", "answerable": false, "expected_answer_keywords": [] },
+    { "question": "What is the informant's blood group?", "answerable": false, "expected_answer_keywords": [] }
+  ]
+}

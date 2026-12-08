@@ -1,0 +1,9 @@
+{
+  "questions": [
+    { "question": "What is the total education loan amount?", "answerable": true, "expected_answer_keywords": ["5,00,000"] },
+    { "question": "When does repayment begin?", "answerable": true, "expected_answer_keywords": ["1 July 2027"] },
+    { "question": "How much is each monthly payment and for how many months?", "answerable": true, "expected_answer_keywords": ["20,000", "30 months"] },
+    { "question": "What is the Borrower's passport number?", "answerable": false, "expected_answer_keywords": [] },
+    { "question": "What grade did the Borrower receive in school?", "answerable": false, "expected_answer_keywords": [] }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "questions": [
+    { "question": "When is the preliminary hearing?", "answerable": true, "expected_answer_keywords": ["3 November 2025", "10:30 a.m."] },
+    { "question": "What booking payment amount is in dispute?", "answerable": true, "expected_answer_keywords": ["48,000"] },
+    { "question": "What does the applicant say happened on 12 August 2025?", "answerable": true, "expected_answer_keywords": ["repayment request", "12 August 2025"] },
+    { "question": "What is Meera Joshi's passport number?", "answerable": false, "expected_answer_keywords": [] },
+    { "question": "What is the court building's telephone number?", "answerable": false, "expected_answer_keywords": [] }
+  ]
+}

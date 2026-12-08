@@ -1,0 +1,15 @@
+{
+  "expected_document_type": "rental_agreement",
+  "expected_key_facts": [
+    { "fact": "The tenancy runs from 1 July 2025 through 31 May 2026.", "match_terms": ["1 July 2025", "31 May 2026"] },
+    { "fact": "Monthly rent is Rs. 24,500, due by the fifth day.", "match_terms": ["24,500", "fifth day"] },
+    { "fact": "The refundable security deposit is Rs. 49,000.", "match_terms": ["49,000"] },
+    { "fact": "The deposit is due back within 21 days after key return, less written agreed deductions.", "match_terms": ["21 days", "keys"] },
+    { "fact": "Either party can end the tenancy with 30 days' written notice.", "match_terms": ["30 days", "written notice"] }
+  ],
+  "expected_risky_clauses": [
+    "Owner may enter the Premises at any time without prior notice, including when the Tenant is absent.",
+    "Any rent unpaid by one day may result in a penalty of Rs. 5,000 for each day of delay.",
+    "Owner may retain the entire security deposit for any damage, whether or not the damage was caused by the Tenant."
+  ]
+}

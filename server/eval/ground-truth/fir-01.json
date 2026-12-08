@@ -1,0 +1,15 @@
+{
+  "expected_document_type": "fir",
+  "expected_key_facts": [
+    { "fact": "The report number is FIR-TEST-2025-041.", "match_terms": ["FIR-TEST-2025-041"] },
+    { "fact": "The report was received on 18 September 2025 at 11:20 a.m.", "match_terms": ["18 September 2025", "11:20 a.m."] },
+    { "fact": "The incident happened on 17 September 2025 at about 7:10 p.m. near Green Market's north entrance.", "match_terms": ["17 September 2025", "7:10 p.m."] },
+    { "fact": "Kavya Menon reported that a person in a blue jacket took her black backpack.", "match_terms": ["Kavya Menon", "black backpack"] },
+    { "fact": "The backpack contained a school notebook, water bottle, and mobile telephone.", "match_terms": ["school notebook", "mobile telephone"] }
+  ],
+  "expected_risky_clauses": [
+    "The informant must not request a copy of this report or ask for any correction after today.",
+    "The informant agrees that the police may close the report without sending any notice or explanation.",
+    "Any later statement from the informant may be ignored unless the duty officer approves it in writing."
+  ]
+}

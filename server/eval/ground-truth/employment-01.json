@@ -1,0 +1,15 @@
+{
+  "expected_document_type": "employment_contract",
+  "expected_key_facts": [
+    { "fact": "Rhea Nair starts as a Junior Data Analyst on 1 June 2025.", "match_terms": ["Rhea Nair", "1 June 2025"] },
+    { "fact": "Monthly gross salary is Rs. 42,000, paid by the last working day.", "match_terms": ["42,000", "last working day"] },
+    { "fact": "The normal schedule is 9:30 a.m. to 6:00 p.m., Monday through Friday.", "match_terms": ["9:30", "6:00 p.m."] },
+    { "fact": "Approved local travel expenses are reimbursed within 15 days after receipts.", "match_terms": ["15 days", "receipts"] },
+    { "fact": "Either party may end employment with 30 days' written notice.", "match_terms": ["30 days", "written notice"] }
+  ],
+  "expected_risky_clauses": [
+    "The Company may withhold the Employee's full monthly salary for any month in which a manager rates the Employee's performance below expectations.",
+    "The Employee must pay Rs. 1,00,000 if the Employee resigns for any reason during the first two years, even if the Company ends the employment first.",
+    "The Employee must work for the Company without additional pay on weekends whenever a manager sends a message, with no limit on the number of hours."
+  ]
+}

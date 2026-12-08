@@ -1,0 +1,9 @@
+{
+  "questions": [
+    { "question": "How much is the monthly rent and when is it due?", "answerable": true, "expected_answer_keywords": ["24,500", "fifth day"] },
+    { "question": "How much is the security deposit?", "answerable": true, "expected_answer_keywords": ["49,000"] },
+    { "question": "How much notice must either party give to end the tenancy?", "answerable": true, "expected_answer_keywords": ["30 days", "written notice"] },
+    { "question": "What is the Tenant's passport number?", "answerable": false, "expected_answer_keywords": [] },
+    { "question": "What brand is the Tenant's mobile phone?", "answerable": false, "expected_answer_keywords": [] }
+  ]
+}
