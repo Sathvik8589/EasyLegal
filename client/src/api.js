@@ -2,7 +2,7 @@ import axios from 'axios';
 import { compressImage } from './utils/compressImage.js';
 
 const client = axios.create({
-  baseURL: '/',
+  baseURL: import.meta.env.VITE_API_URL || '/',
   headers: { Accept: 'application/json' },
 });
 

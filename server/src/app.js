@@ -1,7 +1,5 @@
 import cors from 'cors';
 import express from 'express';
-import { existsSync } from 'node:fs';
-import path from 'node:path';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import multer from 'multer';
@@ -22,12 +20,6 @@ import uploadRouter from './routes/upload.js';
 import { DISCLAIMER, EMPTY_VERIFICATION } from './services/responsibleAI.js';
 
 const app = express();
-const clientBuildDirectory =
-  [
-    path.resolve(process.cwd(), 'client/dist'),
-    path.resolve(process.cwd(), '../client/dist'),
-    path.resolve(process.cwd(), '../../client/dist'),
-  ].find(existsSync) ?? null;
 
 app.use((_request, response, next) => {
   const originalJson = response.json.bind(response);
@@ -46,7 +38,7 @@ app.use((_request, response, next) => {
 });
 
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || false }));
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || true }));
 app.use(express.json({ limit: maxUploadBytes }));
 app.use(
   '/api',
@@ -73,22 +65,7 @@ app.use('/api', askRouter);
 app.use('/api', suggestQuestionsRouter);
 app.use('/api', analyzeRouter);
 app.use('/api', translateRouter);
-if (
-  process.env.NODE_ENV === 'production' &&
-  clientBuildDirectory &&
-  existsSync(clientBuildDirectory)
-) {
-  app.use(express.static(clientBuildDirectory));
-  app.get('*', (request, response, next) => {
-    if (request.path === '/api' || request.path.startsWith('/api/')) {
-      next();
-      return;
-    }
-    response.sendFile(path.join(clientBuildDirectory, 'index.html'), (error) => {
-      if (error) next(error);
-    });
-  });
-}
+
 app.use((_request, response) => {
   response.status(404).json({ error: 'Endpoint not found.' });
 });
