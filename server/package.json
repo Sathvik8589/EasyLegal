@@ -6,6 +6,7 @@
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "start:production": "node src/start-production.js",
+    "build": "echo 'Server has no build step; client built on Vercel'",
     "build:client": "npm --prefix ../client run build",
     "test": "node --test",
     "test:groq": "node scripts/testGroq.js",
