@@ -16,7 +16,11 @@ let groqClient;
 function getGroqClient() {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey || apiKey === 'PASTE_YOUR_KEY_HERE') {
-    throw new Error('GROQ_API_KEY is missing or still set to PASTE_YOUR_KEY_HERE.');
+    const error = new Error(
+      'Groq is not configured on the server. Set GROQ_API_KEY in Netlify environment variables and redeploy.',
+    );
+    error.statusCode = 503;
+    throw error;
   }
 
   groqClient ??= new Groq({ apiKey });
@@ -59,7 +63,11 @@ export async function callLLM({
   operation,
 }) {
   if (!model) {
-    throw new Error('A model is required; set GROQ_MODEL_MAIN or pass model.');
+    const error = new Error(
+      'A model is required; set GROQ_MODEL_MAIN or pass model.',
+    );
+    error.statusCode = 503;
+    throw error;
   }
 
   const client = getGroqClient();
